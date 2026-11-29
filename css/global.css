@@ -28,4 +28,30 @@ body,img,h1,p,fieldset,legend,label,input,select,textarea,button {
 
 body{
   font-family: "Montserrat";
+  color: var(--text-primary-color);
+}
+
+.section-title h2{
+  margin: 0px;
+  font-size: 28px;
+  font-weight: var(--font-title-weight);
+  text-align: center;  
+}
+
+.section-title hr{
+  width: 180px;
+  height: 4px;
+  background-color: var(--button-secondary-color);
+  border: none;
+  margin: 16px auto 32px;
+}
+
+@media screen and (min-width: 768px) {
+  .section-title{
+    font-size: 32px;
+  }
+}
+
+@media screen and (min-width: 1024px) {
+
 }
