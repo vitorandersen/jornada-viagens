@@ -1,0 +1,11 @@
+.destinations {
+    margin-top: 88px;
+}
+
+.destinations .destination header{
+    display: block;
+    background-color: transparent;    
+    position: static; 
+    padding: 0;
+    margin-bottom: 24px;
+}
