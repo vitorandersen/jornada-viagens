@@ -1,11 +1,7 @@
-.categories{
-    margin-top: 88px;
-}
-
-.categories .section-title{
-    width: 280px;
-    margin: 0 auto;
-}
+/* .categories .section-title{ */
+    /* width: 280px; */
+    /* margin: 0 auto; */
+/* } */
 
 .categories-cards{
     display: flex;
@@ -40,10 +36,6 @@
 }
 
 @media screen and (min-width: 768px) {
-    .categories .section-title{
-    width: 100%;
-    }
-
     .categories-cards{        
         flex-direction: row;
         flex-wrap: wrap;

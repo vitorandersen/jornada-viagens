@@ -31,14 +31,24 @@ body{
   color: var(--text-primary-color);
 }
 
-.section-title h2{
+section {
+    margin: 0 auto 88px;
+    width: 312px;
+}
+
+.section-title {
+    width: 280px;
+    margin: 0 auto 32px; 
+}
+
+.section-title h2 {
   margin: 0px;
   font-size: 28px;
   font-weight: var(--font-title-weight);
   text-align: center;  
 }
 
-.section-title hr{
+.section-title hr {
   width: 180px;
   height: 4px;
   background-color: var(--button-secondary-color);
@@ -47,7 +57,7 @@ body{
 }
 
 .button{
-  width: 280px;
+  min-width: 280px;
   height: 64px;
   line-height: 64px;
   color: var(--text-secondary-color);
@@ -57,16 +67,33 @@ body{
   display: inline-block;
   text-decoration: none;
   border-radius: 16px;
+  text-align: center;
 }
 
 @media screen and (min-width: 768px) {
-  .section-title{
+  section {
+        width: 648px;
+    }
+  .section-title {
+    width: 100%;
+    margin: 0 auto;
+  }
+  .section-title h2 {
     font-size: 32px;
   }
 }
 
 @media screen and (min-width: 1024px) {
+  section {
+        width: 900px;
+    }
   .button:hover{
     background-color: var(--button-primary-color);
   }
+}
+
+@media screen and (min-width: 1440px) {
+    section {
+        width: 1200px;
+    }
 }

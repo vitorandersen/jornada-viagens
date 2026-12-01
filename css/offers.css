@@ -16,10 +16,10 @@
 }
 
 .offers-cards .card header{
-    display: block;
+    /* display: block;
     background-color: transparent;    
     position: static; 
-    padding: 0;
+    padding: 0; */
     margin-bottom: 24px;
 }
 
@@ -43,21 +43,25 @@
 .offers-cards .card.japao{
     background: url(../img/card-japao.jpeg) no-repeat;
     background-size: cover;
+    /* filter: brightness(70%); */
 }
 
 .offers-cards .card.san-andreas{
     background: url(../img/card-san-andreas.jpeg) no-repeat;
     background-size: cover;
+    /* filter: brightness(70%); */
 }
 
 .offers-cards .card.paraiba{
     background: url(../img/card-paraiba.jpeg) no-repeat;
     background-size: cover;
+    /* filter: brightness(70%); */
 }
 
 .offers-cards .card.manaus{
     background: url(../img/card-manaus.jpeg) no-repeat;
     background-size: cover;
+    /* filter: brightness(70%); */
 }
 
 @media screen and (min-width: 768px) {
