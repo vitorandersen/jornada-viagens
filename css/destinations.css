@@ -1,11 +1,96 @@
-.destinations {
-    margin-top: 88px;
+.destinations-items {    
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;    
+    /* flex-direction: row; */
+    justify-content: center;
 }
 
-.destinations .destination header{
-    display: block;
-    background-color: transparent;    
-    position: static; 
-    padding: 0;
+/* .destination {
+    margin-bottom: 40px;
+} */
+
+.destinations .destination h4{
+    font-size: 28px;
+    font-weight: (--font-title-weight);
+}
+
+.destinations .destination p {
+    font-size: 20px;
+    font-weight: var(font-text-weight);
+    line-height: 32px;
     margin-bottom: 24px;
+}
+
+.destinations .destination .img-destination {
+    height: 368px;
+    width: 100%;    
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+.destination-tokyo {
+    background-image: url(../img/dest-tokyo-mobile.jpg);
+}
+
+.destination-osaka {
+    background-image: url(../img/dest-osaka-mobile.jpg);
+}
+
+.destinations .button {
+    width: 100%;
+}
+
+@media screen and (min-width: 768px) {
+    .destinations {
+        width: 648px;
+    }
+    .destinations .destination .button{
+        width: 280px;
+    }
+    .destinations .destination .img-destination {
+        height: 452px;
+        width: 100%;    
+        background-repeat: no-repeat;
+        background-size: cover;
+    }
+
+    .destination-tokyo {
+        background-image: url(../img/dest-tokyo-tablet.jpg);
+    }
+
+    .destination-osaka {
+        background-image: url(../img/dest-osaka-tablet.jpg);
+    }
+}
+
+@media screen and (min-width: 1024px) {
+    .destinations {
+        width: 900px;        
+    }
+
+    .destinations-items {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .destination {
+        width: 588px;
+    }
+
+    .destinations .destination header {
+        width: 100%;
+    }
+}
+
+@media screen and (min-width: 1440px) {
+    .destinations {
+        width: 1200px;
+    }
+
+    .destination-items {
+        width: 1200px;
+    }
 }

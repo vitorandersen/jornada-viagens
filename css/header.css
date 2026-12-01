@@ -1,6 +1,6 @@
 /* MOBILE FIRST */
 
-header {
+.main-header {
   /* width: 100%;
   height: 138px; */
   background-color: var(--background-tertiary-color);
@@ -96,7 +96,7 @@ input[type="checkbox"]:checked ~ nav{
 
 /* CONFIG DESKTOP */
 @media screen and (min-width: 1024px){
-  header{
+  .main-header{
     padding: 38px 120px;
   }
   
