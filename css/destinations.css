@@ -11,15 +11,7 @@
     margin-bottom: 40px;
 } */
 
-.destinations .destination h4{
-    font-size: 28px;
-    font-weight: (--font-title-weight);
-}
-
 .destinations .destination p {
-    font-size: 20px;
-    font-weight: var(font-text-weight);
-    line-height: 32px;
     margin-bottom: 24px;
 }
 

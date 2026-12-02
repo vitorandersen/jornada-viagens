@@ -22,11 +22,6 @@
     text-decoration: none;
 }
 
-.categories-cards card h3{
-    font-size: 28px;
-    font-weight: var(--font-title-weight);
-}
-
 .categories-cards .single-line{
     padding-top: 50px;
 }
