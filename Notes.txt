@@ -1,0 +1,167 @@
+
+Links Ref FlexBox:
+https://www.alura.com.br/artigos/css-guia-do-flexbox/
+https://css-tricks.com/snippets/css/a-guide-to-flexbox/
+https://developer.mozilla.org/pt-BR/docs/Web/CSS/Guides/Flexible_box_layout/Basic_concepts
+
+Atualizar path após instalação windows:
+	$env:Path = [System.Environment]::GetEnvironmentVariable("Path", "Machine") + ";" + [System.Environment]::GetEnvironmentVariable("Path", "User")
+
+Inicializando projeto Python (FDE):
+	python --version
+	-se precisar
+		winget install --id Python.Python.3.14 -e
+	-baixar repo
+		git clone https://github.com/alura-cursos/aguas-do-vale-poc.git
+	cd aguas-do-vale-poc
+	-cria ambiente virtual 
+		python -m venv .venv
+	-entra no ambiente virtual
+		.venv\Scripts\activate
+		ou
+		.\.venv\Scripts\Activate.ps1
+	-instala dependências do projeto
+		python -m pip install -e .
+	-gera base sentética
+		python -m scripts.gerar_base --escala 50000 --semente 42
+	-executa a POC
+		python -m src.pipeline --mes 2026-08
+	-abre o painel
+		streamlit run app/painel.py
+
+
+Inicializar Projeto GIT
+	PS D:\Documentos\CursoBackEnd> cd pesquisa_culturama
+	PS D:\Documentos\CursoBackEnd\pesquisa_culturama> git init
+	PS D:\Documentos\CursoBackEnd\pesquisa_culturama> git status
+	PS D:\Documentos\CursoBackEnd\pesquisa_culturama> git add .
+	PS D:\Documentos\CursoBackEnd\pesquisa_culturama> git status
+	PS D:\Documentos\CursoBackEnd\pesquisa_culturama> git commit -m "Initial commit"
+	PS D:\Documentos\CursoBackEnd\pesquisa_culturama> git remote add origin https://github.com/vitorandersen/pesquisa-culturama.git
+	PS D:\Documentos\CursoBackEnd\pesquisa_culturama> git branch -M main
+	PS D:\Documentos\CursoBackEnd\pesquisa_culturama> git push -u origin main
+	PS D:\Documentos\CursoBackEnd\pesquisa_culturama> git branch                    
+	PS D:\Documentos\CursoBackEnd\pesquisa_culturama> git branch feat/dados-pessoais
+	PS D:\Documentos\CursoBackEnd\pesquisa_culturama> git checkout feat/dados-pessoais
+		Switched to branch 'feat/dados-pessoais'
+		PS D:\Documentos\CursoBackEnd\pesquisa_culturama> git branch                      
+		* feat/dados-pessoais
+		  main
+	<faz as alterações / desenvolve a feature>
+	PS D:\Documentos\CursoBackEnd\pesquisa_culturama> git add .
+	PS D:\Documentos\CursoBackEnd\pesquisa_culturama> git status
+		On branch feat/dados-pessoais
+		Changes to be committed:
+		  (use "git restore --staged <file>..." to unstage)
+		        modified:   index.html
+	PS D:\Documentos\CursoBackEnd\pesquisa_culturama> git commit -m "Add Personal Data"
+		[feat/dados-pessoais d7fb3ff] Add Personal Data
+		 1 file changed, 39 insertions(+)		
+	PS D:\Documentos\CursoBackEnd\pesquisa_culturama> git push --set-upstream origin feat/dados-pessoais
+		Enumerating objects: 5, done.
+		Counting objects: 100% (5/5), done.
+		Delta compression using up to 12 threads
+		Compressing objects: 100% (3/3), done.
+		Writing objects: 100% (3/3), 889 bytes | 889.00 KiB/s, done.
+		Total 3 (delta 0), reused 0 (delta 0), pack-reused 0 (from 0)
+		remote: 
+		remote: Create a pull request for 'feat/dados-pessoais' on GitHub by visiting:
+		remote:      https://github.com/vitorandersen/pesquisa-culturama/pull/new/feat/dados-pessoais
+		remote: 
+		To https://github.com/vitorandersen/pesquisa-culturama.git
+		 * [new branch]      feat/dados-pessoais -> feat/dados-pessoais
+		branch 'feat/dados-pessoais' set up to track 'origin/feat/dados-pessoais'.
+	<no Github cria a Pull Request e depois faz o merge para a main>
+	PS D:\Documentos\CursoBackEnd\pesquisa_culturama> git checkout main
+		Switched to branch 'main'
+		Your branch is up to date with 'origin/main'.
+	PS D:\Documentos\CursoBackEnd\pesquisa_culturama> git pull 
+		remote: Enumerating objects: 1, done.
+		remote: Counting objects: 100% (1/1), done.
+		remote: Total 1 (delta 0), reused 0 (delta 0), pack-reused 0 (from 0)
+		Unpacking objects: 100% (1/1), 901 bytes | 150.00 KiB/s, done.
+		From https://github.com/vitorandersen/pesquisa-culturama
+		   3035159..5155d05  main       -> origin/main
+		Updating 3035159..5155d05
+		Fast-forward
+		 index.html | 39 +++++++++++++++++++++++++++++++++++++++
+		 1 file changed, 39 insertions(+)
+	PS D:\Documentos\CursoBackEnd\pesquisa_culturama>
+
+	<checkout para nova feature e já iniciando>
+	PS D:\Documentos\CursoBackEnd\pesquisa_culturama> git checkout -b feat/perfil
+		Switched to a new branch 'feat/perfil'
+	PS D:\Documentos\CursoBackEnd\pesquisa_culturama> 
+
+
+	*** 19/out ***
+	PS D:\Documentos\CursoBackEnd\pesquisa_culturama> git pull
+	PS D:\Documentos\CursoBackEnd\pesquisa_culturama> git checkout -b feat/perfil-2
+	PS D:\Documentos\CursoBackEnd\pesquisa_culturama> git add .
+	PS D:\Documentos\CursoBackEnd\pesquisa_culturama> git commit -m "Add User City"
+	PS D:\Documentos\CursoBackEnd\pesquisa_culturama> git push --set-upstream origin feat/perfil-2
+	<cria PR Github>
+	<faz merge Github>
+	PS D:\Documentos\CursoBackEnd\pesquisa_culturama> git checkout main
+	PS D:\Documentos\CursoBackEnd\pesquisa_culturama> git pull
+
+	*** 20/out *** - Fazendo merge local depois de criar PR da feat/habitos
+	PS D:\Documentos\CursoBackEnd\pesquisa_culturama> git checkout main
+	PS D:\Documentos\CursoBackEnd\pesquisa_culturama> git merge feat/habitos
+	PS D:\Documentos\CursoBackEnd\pesquisa_culturama> git push --set-upstream origin main  
+
+	** Regra geral: 
+	INICIALIZACÃO PROJETO
+	no diretório raiz do projeto
+	- git init
+	no Github, cria um novo repo e depois pega os comandos recomendados, algo como:
+	- git remote add origin https://github.com/vitorandersen/nome_do_repo.git
+	- git branch -M main
+	- git push -u origin main
+
+
+
+	ATUALIZAÇÃO DE CÓDIGO e ARQUIVOS
+	- pull main (atualiza versão local)
+		git pull
+	- checkout feat/fix (cria branch)
+		git checkout -b feat/config-imgs
+	- modifica código (ou adiciona arquivos)
+	- add arquivos
+		git add .
+	- commit
+		git commit -m "feito x, y, z"
+	- push
+		git push --set-upstream origin feat/config-imgs
+		git push
+	- cria PR
+		<github>
+	- merge
+		<github>
+	- checkout main
+		git checkout main
+	- pull main
+		git pull
+	* descartar alterações feitas no código desde o último pull
+		git reset --hard HEAD 
+	* descartar arquivos criados desde o último pull
+		git clean -nd
+		git clean -fd
+	- git stash (depois do add .)
+		separa alterações feitas em área temp para posteriormente serem incluídas em alguma branch
+	- git stash apply (depois de criar a nova branch)
+		pega alterações do stash e traz para branch atual (necessário fazer novo add .)
+
+Inicializar novo projeto:
+	- No github, criar novo repo
+	- copiar URL do Quick Setup (https)
+	- No terminal, criar o diretório do novo projeto
+	- git clone <url copiada do github.. ex: https://github.com/vitorandersen/jornada-viagens.git>
+	- criar estrtutura básica (index.html, dir css, style.css, dir img)
+	- git add .
+	- git commit -m "estrutura inicial do projeto"
+	- git push
+		* funciona direto pq ainda está na main...
+
+Diminuir tamanho da imagem, mantendo qualidade: https://tinypng.com/
+*Para mobile sempre considerar 2x o tamanho da imagem, por conta de display retina

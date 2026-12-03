@@ -1,0 +1,84 @@
+.pymts-items {    
+    display: block;
+    flex-direction: column;    
+    justify-content: center;
+}
+
+.div-grid-img-pymts {
+    display: grid;
+    grid-template-columns: repeat(2,1fr); /* Cria 2 colunas com o mesmo tamanho (variavel) */
+    /* grid-template-rows: auto; */
+    gap: 24px;
+    margin-top: 24px;
+    height: 460px;
+}
+
+.div-img-grid {
+    height: 254px;
+    width: 100%;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+.div-img-grid-large{
+    grid-column: span 2; /* Faz o item ocupar 2 colunas */
+    height: 182px;
+    width: 100%;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+.img-pymt-bag {
+    background-image: url(../img/pymts-bag-mobile.png);
+}
+
+.img-pymt-passport {
+    background-image: url(../img/pymts-passport-mobile.png);
+}
+
+.img-pymt-people {
+    background-image: url(../img/pymts-people-mobile.png);
+}
+
+@media screen and (min-width: 768px) {
+    .img-pymt-bag {
+        background-image: url(../img/pymts-bag-tablet.png);
+    }
+
+    .img-pymt-passport {
+        background-image: url(../img/pymts-passport-tablet.png);
+    }
+
+    .img-pymt-people {
+        background-image: url(../img/pymts-people-tablet.png);
+    }
+}
+
+@media screen and (min-width: 1440px) {
+    .pymts-items {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    
+    .payments .div-text-content {
+       width: 384px; 
+    }
+
+    .payments .div-grid-img-pymts {
+        width: 790px;
+    } 
+
+    .img-pymt-bag {
+        background-image: url(../img/pymts-bag-desktop.png);
+    }
+
+    .img-pymt-passport {
+        background-image: url(../img/pymts-passport-desktop.png);
+    }
+
+    .img-pymt-people {
+        background-image: url(../img/pymts-people-desktop.png);
+    }
+}
