@@ -59,6 +59,7 @@ section {
 .content-title {
   font-size: 28px;
   font-weight: var(--font-title-weight);
+  margin: auto;
 }
 
 .content-text {
