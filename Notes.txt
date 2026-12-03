@@ -1,9 +1,4 @@
 
-Links Ref FlexBox:
-https://www.alura.com.br/artigos/css-guia-do-flexbox/
-https://css-tricks.com/snippets/css/a-guide-to-flexbox/
-https://developer.mozilla.org/pt-BR/docs/Web/CSS/Guides/Flexible_box_layout/Basic_concepts
-
 Atualizar path após instalação windows:
 	$env:Path = [System.Environment]::GetEnvironmentVariable("Path", "Machine") + ";" + [System.Environment]::GetEnvironmentVariable("Path", "User")
 
@@ -28,7 +23,6 @@ Inicializando projeto Python (FDE):
 		python -m src.pipeline --mes 2026-08
 	-abre o painel
 		streamlit run app/painel.py
-
 
 Inicializar Projeto GIT
 	PS D:\Documentos\CursoBackEnd> cd pesquisa_culturama
@@ -163,5 +157,107 @@ Inicializar novo projeto:
 	- git push
 		* funciona direto pq ainda está na main...
 
-Diminuir tamanho da imagem, mantendo qualidade: https://tinypng.com/
-*Para mobile sempre considerar 2x o tamanho da imagem, por conta de display retina
+POSITION ABSOLUTE
+	Para que o position absolute funcione conforme esperado, é fundamental definir um contexto de referência. Isso significa que o elemento pai do elemento absolutamente posicionado deve ter um posicionamento diferente de static, geralmente usado o position relative. Sem esse contexto, o elemento recorre ao body como referência, o que pode não ser o desejado para layouts complexos.
+	Exemplo de código:
+		.header {
+		  position: relative;
+		}
+		.menu {
+		  position: absolute;
+		  top: 100%;
+		  left: 0;
+		  width: 100%;
+		}
+	Nesse exemplo, o menu é posicionado 100% abaixo do header, já que utiliza o header como base para seu posicionamento. Essa técnica é bastante útil para criar menus dropdown, overlays e outros componentes que precisam sair da ordem natural dos elementos na página.
+
+RESPONSIVIDADE
+	Imagine que definimos a largura base do site para diferentes dispositivos: 312px para mobile, 648px para tablet e 1200px para desktops. Em vez de replicar essas definições em cada seção, podemos criar uma regra global da seguinte forma:
+		/* Mobile first */
+		section {
+		  width: 312px;
+		  margin: 0 auto;
+		  margin-bottom: 88px;
+		}
+		@media (min-width: 768px) {
+		  section {
+		    width: 648px;
+		  }
+		}
+		@media (min-width: 1024px) {
+		  section {
+		    width: 900px;
+		  }
+		}
+		@media (min-width: 1440px) {
+		  section {
+		    width: 1200px;
+		  }
+		}
+
+IMAGENS
+	Diminuir tamanho da imagem, mantendo qualidade: https://tinypng.com/
+	*Para mobile sempre considerar 2x o tamanho da imagem, por conta de display retina	
+	No contexto do desenvolvimento web, é comum utilizar imagens como background para garantir que o layout se ajuste ocupando 100% da área desejada. Utilizando propriedades do CSS, como background-size: cover e background-repeat: no-repeat, a imagem de alta resolução se adapta à dimensão do dispositivo garantindo uma exibição adequada. Um exemplo prático seria:	
+		.hero-img {
+		  width: 100%;
+		  height: 400px;
+		  background: url('../img/hero-mobile.jpeg') no-repeat center center/cover;
+		}
+	Nesse exemplo, a imagem de fundo é redimensionada para cobrir todo o espaço do elemento, sem distorcer sua proporção. Assim, mesmo em dispositivos com telas Retina, o elemento mantém a resolução ideal sem perder a performance e a estética.
+
+CSS FLEXBOX
+	Foi criado para organizar elementos em um único eixo, seja em linha ou coluna. Isso resolveu muitos problemas da época, eliminando a necessidade de cálculos e truques com CSS. As propriedades do Flexbox resolvem isso automaticamente.
+	Se utilizarmos display: flex, aplicamos align-items: center para centralizar verticalmente os itens dentro da div, e usamos gap para espaçamento. Na imagem dentro da div, definimos apenas largura e altura.
+		.revista-flex-vcenter {
+		    display: flex;
+		    /* centraliza verticalmente */
+		    align-items: center;
+		    gap: 1rem;
+		}
+		.revista-flex-vcenter img {
+		    width: 200px;
+		    height: 200px;
+		}
+	Vantagens do Flexbox em layouts responsivos
+	Quando utilizamos o CSS Flexbox, nossos layouts funcionam perfeitamente, independentemente do tamanho da tela. Em uma tela grande, o texto pode ficar em uma única linha centralizada. Se diminuirmos a largura, o texto se ajusta automaticamente, podendo ocupar duas linhas e ainda assim permanecer centralizado. No caso de dispositivos móveis, onde o espaço é menor, o mesmo texto pode se dividir em até quatro linhas, ajustando-se sozinho. O CSS Flexbox revolucionou a forma como desenvolvemos layouts flexíveis.
+	O CSS Flexbox opera basicamente em dois eixos: o eixo principal, chamado de main axis (horizontal), e o eixo transversal, chamado de cross axis. Além dessa divisão por eixos, existem propriedades específicas para o container. O container é qualquer elemento HTML que contém outros elementos. Temos propriedades para o container e para os itens, que são os elementos filhos desse container.
+	Para declarar que um container se comportará de maneira flexível, utilizamos display: flex.
+		.container{
+		    display: flex;
+		}
+	Em seguida, definimos a direção dos itens com a propriedade flex-direction. Os valores possíveis para flex-direction são: row (padrão, da esquerda para a direita), row-reverse (da direita para a esquerda), column (vertical, de cima para baixo) e column-reverse (de baixo para cima).
+		.container{
+		    display: flex;
+		    flex-direction: row | row-reverse | column | column-reverse;
+		}
+	A propriedade flex-wrap controla a quebra de linha dos elementos. Os valores possíveis são: nowrap (padrão, todos os itens em uma só linha), wrap (itens quebram em múltiplas linhas de cima para baixo) e wrap-reverse (itens quebram em múltiplas linhas de baixo para cima).
+		.container{
+		    display: flex;
+		    flex-direction: row | row-reverse | column | column-reverse;
+		    flex-wrap: nowrap | wrap | wrap-reverse;
+		}
+	Alinhamento e distribuição de itens com Flexbox
+	A propriedade justify-content alinha os itens ao longo do eixo principal (horizontal). Os valores incluem flex-start, flex-end, center, space-between, space-around e space-evenly, organizando horizontalmente a distribuição dos elementos filhos. Já a propriedade align-items faz o mesmo, mas verticalmente, com valores como flex-start, flex-end, center, stretch e baseline. O baseline centraliza todos os itens, independentemente do tamanho.
+	A propriedade align-content alinha as linhas no eixo transversal (verticalmente) quando há múltiplas linhas. Os valores incluem flex-start, flex-end, center, stretch, space-between e space-around.
+	Entre as principais propriedades dos itens filhos, temos order, que define a ordem visual dos itens sem alterar o HTML. No HTML, as divs podem estar em uma ordem, mas podemos usar order para definir a ordem visual desejada. Isso não altera o HTML, apenas a aparência.
+	Propriedades adicionais para controle de layout
+	As propriedades flex-grow e flex-shrink determinam o quanto um item pode crescer ou encolher para ocupar espaço. Por exemplo, se temos uma div com três cartões que se ajustam perfeitamente em um layout de 1.200 pixels, podemos permitir que esses itens cresçam para se ajustar a um layout de 1.900 pixels. Da mesma forma, podemos permitir que encolham para caber em espaços menores.
+	A propriedade align-self sobrescreve o alinhamento transversal de um item individual. Por exemplo, se definimos que todos os itens no container devem estar alinhados com flex-start, podemos usar align-self em um item específico para alinhá-lo com flex-end.
+	Links e referências
+		https://www.alura.com.br/artigos/css-guia-do-flexbox/
+		https://css-tricks.com/snippets/css/a-guide-to-flexbox/
+		https://developer.mozilla.org/pt-BR/docs/Web/CSS/Guides/Flexible_box_layout/Basic_concepts
+
+CSS GRID
+	CSS-Tricks – Guia Completo do CSS Grid (https://css-tricks.com/snippets/css/complete-guide-grid/)
+		Esse guia é considerado uma das referências mais conhecidas sobre o CSS Grid. Ele reúne todas as propriedades, explicações claras e exemplos práticos de uso. É interessante porque funciona como um “manual de bolso”: você pode consultar rapidamente quando surgir uma dúvida.
+	MDN – CSS Grid Layout (https://developer.mozilla.org/pt-BR/docs/Web/CSS/CSS_grid_layout)
+		A documentação da MDN Web Docs é mantida pela Mozilla e reconhecida como a fonte oficial e confiável sobre tecnologias web. Aqui, você encontra explicações detalhadas, exemplos com código e até compatibilidade com navegadores. É essencial para quem quer se aprofundar com confiança e aprender direto na fonte oficial.
+	Grid by Example (https://gridbyexample.com/)
+		Esse site foi criado por Rachel Andrew, uma das maiores especialistas em CSS Grid. Ele traz uma coleção de exemplos prontos que mostram diferentes formas de estruturar layouts com Grid. É interessante porque ajuda a visualizar rapidamente como cada configuração funciona, indo além da teoria para a prática real.
+	CSS Grid Generator (https://cssgrid-generator.netlify.app/)
+		Essa ferramenta interativa permite criar layouts de Grid arrastando e configurando visualmente, gerando o código CSS pronto para usar. É muito útil no início, pois você consegue experimentar e aprender a lógica do Grid de forma visual, antes de escrever tudo “na unha”.
+	Quando misturar valores fixos com valores flexíveis (por exemplo, repeat(2, 1fr) 200px), o designer tem o controle tanto sobre partes fixas quanto flexíveis do layout. Essa combinação pode ser uma solução interessante, porém exige atenção para manter a harmonia visual do grid.
+	Em cenários onde o número de colunas é determinado dinamicamente (por exemplo, baseados em media queries ou conteúdo), o repeat() pode ser combinado com funções como auto-fit ou auto-fill. Por exemplo, grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); cria colunas que se ajustam conforme o tamanho do container, proporcionando um design verdadeiramente responsivo.
+	Ao aprofundar-se nessa função, considera-se que a combinação com outras funções, como minmax(), oferece um controle ainda maior sobre os pontos de quebra e a responsividade dos elementos, propiciando experiências de usuário mais consistentes em variados dispositivos.
