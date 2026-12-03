@@ -1,0 +1,42 @@
+.testm-items {    
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+
+.testm-items .testm-item header p {
+    font-size: 16px;
+    line-height: 28px;
+}
+
+.testm-items footer img {    
+    height: 86px;
+    width: 86px;
+}
+
+.testm-items footer {    
+    display: flex;
+    flex-direction: row;
+    gap: 24px;
+    margin-top: 8px;
+    align-items: center;
+}
+
+.testm-items footer .profile-content h4 {
+    font-size: 20px;
+    line-height: 32px;
+    font-weight: var(--font-title-weight);
+    margin: 0;
+}
+
+.testm-items footer .profile-content .star {
+    font-size: 32px;
+    color: var(--button-secondary-color);
+    line-height: 32px;
+}
+
+@media screen and (min-width: 1440px) {
+    .testm-items {
+        flex-direction: row;
+    }
+}
