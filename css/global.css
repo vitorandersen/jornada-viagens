@@ -41,6 +41,16 @@ section {
     margin: 0 auto 32px; 
 }
 
+.hero-title {
+  color: var(--background-primary-color);
+  font-size: 48px;
+}
+
+.hero-text {
+  color: var(--background-primary-color);
+  font-size: 20px;
+}
+
 .section-title h2 {
   margin: 0px;
   font-size: 28px;
@@ -48,7 +58,7 @@ section {
   text-align: center;  
 }
 
-.section-title hr {
+.section-title hr, .hero-description hr {
   width: 180px;
   height: 4px;
   background-color: var(--button-secondary-color);
